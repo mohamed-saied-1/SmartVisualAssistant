@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a focused improvement to Smart Visual Assistant.
+title: "feature: "
+labels: [enhancement, needs-triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe the proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Project principles
+      options:
+        - label: The proposal preserves local-first processing or explains why it should change.
+          required: false
+        - label: The proposal keeps detector evidence separate from unverified caption context.
+          required: false

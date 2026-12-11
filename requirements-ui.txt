@@ -1,0 +1,6 @@
+# Additive requirements for the local FastAPI API and UI tests.
+# Install a matching PyTorch/TorchVision build and ML stack separately.
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+httpx>=0.27

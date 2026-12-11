@@ -1,0 +1,102 @@
+:root {
+  --bg0: #030817;
+  --bg1: #05091b;
+  --cyan: #16d9ff;
+  --sky: #20bfff;
+  --blue: #2f7bff;
+  --violet: #8b5cf6;
+  --electric: #7047ff;
+  --magenta: #ff4fd8;
+  --mint: #22e0a8;
+  --amber: #ffb23d;
+  --red: #ff4d6a;
+  --text: #f4f7ff;
+  --muted: #b3beea;
+  --dim: #8392d0;
+  --line: rgba(120, 160, 255, 0.28);
+  --edge: linear-gradient(135deg, #27d5ff 0%, #3b7bff 38%, #8b5cf6 72%, #c44bff 100%);
+  --glass: linear-gradient(150deg, rgba(28, 22, 108, 0.84), rgba(9, 15, 70, 0.92) 55%, rgba(6, 11, 56, 0.95));
+  --font: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+/* Everything is sized in rem so the whole composition scales with the window like the reference. */
+html { font-size: clamp(13px, 0.96vw, 17px); }
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background-color: #040920;
+  background-image:
+    radial-gradient(1100px 760px at 0% 0%, rgba(98, 56, 255, 0.8), transparent 60%),
+    radial-gradient(900px 620px at 100% 0%, rgba(44, 92, 255, 0.38), transparent 58%),
+    radial-gradient(1200px 760px at 100% 100%, rgba(26, 120, 255, 0.62), transparent 60%),
+    radial-gradient(900px 560px at 0% 100%, rgba(40, 70, 235, 0.6), transparent 60%),
+    linear-gradient(180deg, #060d44 0%, #040920 50%, #030720 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 0.6rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (max-width: 700px) { html { font-size: 14px; } }
+
+/* ============================================================
+   Animated atmosphere. Compositor-only motion (transform/opacity),
+   no blur filters, no per-frame canvas.
+   ============================================================ */
+.fx { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.fx > * { position: absolute; }
+
+.fx-aurora { border-radius: 50%; will-change: transform; }
+.fx-aurora.a1 { width: 70vmax; height: 70vmax; left: -22vmax; top: -34vmax; background: radial-gradient(circle, rgba(104, 62, 255, 0.62), transparent 64%); animation: drift1 34s ease-in-out infinite alternate; }
+.fx-aurora.a2 { width: 64vmax; height: 64vmax; right: -24vmax; top: -22vmax; background: radial-gradient(circle, rgba(32, 140, 255, 0.32), transparent 64%); animation: drift2 42s ease-in-out infinite alternate; }
+.fx-aurora.a3 { width: 56vmax; height: 56vmax; left: 30%; top: 38%; background: radial-gradient(circle, rgba(139, 92, 246, 0.16), transparent 66%); animation: drift3 48s ease-in-out infinite alternate; }
+.fx-aurora.a4 { width: 66vmax; height: 40vmax; right: -14vmax; bottom: -22vmax; background: radial-gradient(ellipse, rgba(22, 217, 255, 0.4), transparent 66%); animation: drift4 38s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate3d(9vmax, 7vmax, 0) scale(1.12); } }
+@keyframes drift2 { to { transform: translate3d(-10vmax, 6vmax, 0) scale(1.08); } }
+@keyframes drift3 { to { transform: translate3d(-12vmax, -8vmax, 0) scale(0.92); } }
+@keyframes drift4 { to { transform: translate3d(-9vmax, -4vmax, 0) scale(1.1); } }
+
+.fx-beam { width: 18vmax; height: 130vmax; mix-blend-mode: screen; opacity: 0.32; background: linear-gradient(90deg, transparent, rgba(80, 150, 255, 0.34), rgba(160, 110, 255, 0.28), transparent); will-change: transform, opacity; }
+.fx-beam.b1 { left: 56%; top: -50vmax; transform: rotate(28deg); animation: beam 16s ease-in-out infinite alternate; }
+.fx-beam.b2 { left: 70%; top: -52vmax; width: 9vmax; transform: rotate(31deg); opacity: 0.4; animation: beam 22s ease-in-out infinite alternate-reverse; }
+.fx-beam.b3 { left: 6%; top: -50vmax; width: 11vmax; transform: rotate(-24deg); opacity: 0.38; animation: beam 26s ease-in-out infinite alternate; }
+@keyframes beam { from { opacity: 0.18; } to { opacity: 0.62; } }
+
+.fx-orbits { left: 14%; top: -6%; width: 78vw; height: 78vw; max-height: 130vh; opacity: 0.4; }
+.orbit { transform-origin: 500px 500px; }
+.orbit.o1 { animation: spin 120s linear infinite; }
+.orbit.o2 { animation: spin 160s linear infinite reverse; }
+.orbit.o3 { animation: spin 200s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.fx-grid { inset: 0; opacity: 0.4; background-image: linear-gradient(rgba(130, 170, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(130, 170, 255, 0.07) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 55% 35%, #000 10%, transparent 78%); -webkit-mask-image: radial-gradient(ellipse at 55% 35%, #000 10%, transparent 78%); }
+
+.waves { left: 0; right: 0; bottom: 0; height: 54vh; overflow: hidden; }
+.wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; will-change: transform; }
+.wave-a { animation: flow 52s linear infinite; }
+.wave-b { animation: flow 38s linear infinite reverse; }
+.wave-c { animation: flow 30s linear infinite; opacity: 0.9; }
+@keyframes flow { to { transform: translate3d(-50%, 0, 0); } }
+
+.fx-shard { opacity: 0.85; filter: drop-shadow(0 0 8px rgba(53, 220, 255, 0.6)); animation: shard ease-in-out infinite alternate; will-change: transform; }
+@keyframes shard { from { transform: translate3d(0, 0, 0) rotate(-12deg); } to { transform: translate3d(14px, -18px, 0) rotate(16deg); } }
+
+.fx-dot { border-radius: 50%; opacity: 0; animation: float linear infinite; will-change: transform, opacity; }
+.fx-dot.twinkle { animation-name: twinkle; animation-timing-function: ease-in-out; }
+@keyframes float { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 15% { opacity: 0.85; } 85% { opacity: 0.6; } 100% { transform: translate3d(var(--dx), var(--dy), 0); opacity: 0; } }
+@keyframes twinkle { 0%, 100% { opacity: 0.08; transform: scale(0.7); } 50% { opacity: 0.95; transform: scale(1.25); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .fx-dot { opacity: 0.5; }
+}

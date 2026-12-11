@@ -1,0 +1,12 @@
+# Install PyTorch using the selector at https://pytorch.org/get-started/locally/
+# to match the machine's CPU/CUDA setup before installing the remaining packages.
+ultralytics
+transformers
+spacy
+opencv-python
+Pillow
+numpy
+matplotlib
+PyYAML
+jupyter
+pytest

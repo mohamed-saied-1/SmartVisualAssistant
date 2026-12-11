@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible problem in the app, API, or inference pipeline.
+title: "bug: "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not include private images, credentials, local paths containing personal information, or model files."
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A concise description of the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Start the API... 2. Open Live Camera... 3. Observe..."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Frontend / UI
+        - Live camera
+        - FastAPI
+        - YOLO detection
+        - BLIP captioning
+        - NLP / scene fusion
+        - Installation / environment
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python, Node, browser, and GPU model (do not post private paths).
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: text
+    validations:
+      required: false

@@ -1,0 +1,20 @@
+# Safe starter configuration for Smart Visual Assistant.
+# Copy this file to config.yaml and adjust paths for your machine.
+# config.yaml is intentionally excluded from Git.
+
+models:
+  detector: models/yolo11n.pt
+  # A local folder containing BLIP processor/tokenizer/config/weights.
+  # Captioning is optional; detection works without it.
+  captioner: models/blip-image-captioning-base
+
+inference:
+  confidence_threshold: 0.25
+  device: auto  # auto selects CUDA when available; otherwise CPU
+  max_test_images: 30
+
+paths:
+  sample_images: data/sample_images
+
+nlp:
+  spacy_model: en_core_web_sm
